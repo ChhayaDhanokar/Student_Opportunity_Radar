@@ -1,0 +1,36 @@
+# System & IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Java build and temporary files
+backend/target/
+backend/data/
+**/target/
+**/data/
+*.class
+
+# Node / Frontend dependencies & builds
+frontend/node_modules/
+frontend/dist/
+**/node_modules/
+**/dist/
+
+# Python Virtual Environments & cache
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Local Maven folder
+maven/
+.mvn/
+**/maven/
+**/.mvn/
