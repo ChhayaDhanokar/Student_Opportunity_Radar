@@ -71,9 +71,9 @@ const ResumeAnalysisPage = () => {
     <div className="space-y-8 max-w-4xl mx-auto">
       {/* Header */}
       <div>
-        <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">AI Resume Parser</h2>
+        <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">Smart Resume Parser</h2>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Upload your resume in PDF format. Our AI service automatically extracts educational credentials, technical skills, projects, and certificates.
+          Upload your resume in PDF format. Our system automatically extracts educational credentials, technical skills, projects, and certificates.
         </p>
       </div>
 
@@ -82,7 +82,7 @@ const ResumeAnalysisPage = () => {
         {/* Upload Form Area */}
         <div className="bg-white dark:bg-slate-900 p-6 md:p-8 rounded-3xl border border-slate-200/50 dark:border-slate-800/80 shadow-sm space-y-6">
           <h3 className="font-bold text-lg border-b border-slate-100 dark:border-slate-800 pb-3 flex items-center gap-2">
-            <UploadCloud className="h-5 w-5 text-indigo-500" /> Upload PDF Resume
+            <UploadCloud className="h-5 w-5 text-blue-600" /> Upload PDF Resume
           </h3>
 
           {error && (
@@ -94,7 +94,7 @@ const ResumeAnalysisPage = () => {
           <form onSubmit={handleUploadSubmit} className="space-y-6">
             
             {/* Drag & Drop simulated box */}
-            <div className="border-2 border-dashed border-slate-200 dark:border-slate-800 hover:border-indigo-500/55 dark:hover:border-indigo-400/55 transition-colors p-8 rounded-2xl text-center cursor-pointer relative group">
+            <div className="border-2 border-dashed border-slate-200 dark:border-slate-800 hover:border-blue-500/55 dark:hover:border-blue-400/55 transition-colors p-8 rounded-2xl text-center cursor-pointer relative group">
               <input
                 type="file"
                 accept=".pdf"
@@ -111,14 +111,14 @@ const ResumeAnalysisPage = () => {
             <button
               type="submit"
               disabled={loading || !file}
-              className="w-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-250 dark:disabled:bg-slate-800 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-2xl shadow-xl shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 text-sm"
+              className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-250 dark:disabled:bg-slate-800 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm"
             >
               {loading ? (
                 <>
                   <Loader2 className="h-5 w-5 animate-spin" /> Parsing Resume...
                 </>
               ) : (
-                'Run AI Parsing'
+                'Parse Resume'
               )}
             </button>
           </form>
@@ -129,11 +129,11 @@ const ResumeAnalysisPage = () => {
           
           {!parsedData ? (
             <div className="flex-1 flex flex-col items-center justify-center text-center text-slate-400 dark:text-slate-655 space-y-4">
-              <Sparkles className="h-12 w-12 text-indigo-600/30 animate-pulse" />
+              <FileText className="h-12 w-12 text-blue-600/30 animate-pulse" />
               <div>
                 <h4 className="font-bold text-slate-700 dark:text-slate-300">Parser Output Workspace</h4>
                 <p className="text-xs max-w-sm mt-1 mx-auto leading-relaxed">
-                  Run the parsing engine to view extracted profile entities and auto-update recommendations.
+                  Parse your resume to view extracted profile entities and auto-update recommendations.
                 </p>
               </div>
             </div>
@@ -143,12 +143,12 @@ const ResumeAnalysisPage = () => {
               {/* Tab Filters */}
               <div>
                 <div className="flex justify-between items-center border-b border-slate-100 dark:border-slate-855 pb-3">
-                  <h4 className="font-bold text-base flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400">
+                  <h4 className="font-bold text-base flex items-center gap-1.5 text-blue-600 dark:text-blue-450">
                     <CheckCircle2 className="h-5 w-5 text-emerald-500" /> Extracted Entities
                   </h4>
                   <button
                     onClick={handleSyncFeedback}
-                    className="text-xs bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-bold px-3 py-1.5 rounded-lg hover:bg-indigo-100/70"
+                    className="text-xs bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-450 font-bold px-3 py-1.5 rounded-lg hover:bg-blue-100/70"
                   >
                     Sync to Profile Details
                   </button>
@@ -163,7 +163,7 @@ const ResumeAnalysisPage = () => {
                 {/* Tabs Headers */}
                 <div className="flex gap-2 border-b border-slate-100 dark:border-slate-800 mt-4 overflow-x-auto pb-1.5">
                   {[
-                    { id: 'skills', title: 'Tech Skills', icon: Sparkles },
+                    { id: 'skills', title: 'Tech Skills', icon: ListChecks },
                     { id: 'education', title: 'Education', icon: BookOpen },
                     { id: 'projects', title: 'Projects', icon: ListChecks },
                     { id: 'certifications', title: 'Certificates', icon: Award },
@@ -175,7 +175,7 @@ const ResumeAnalysisPage = () => {
                         onClick={() => setActiveTab(tab.id)}
                         className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all whitespace-nowrap ${
                           activeTab === tab.id
-                            ? 'bg-indigo-600 text-white shadow-md'
+                            ? 'bg-blue-600 text-white shadow-sm'
                             : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                       >
@@ -193,7 +193,7 @@ const ResumeAnalysisPage = () => {
                       <div className="flex flex-wrap gap-2">
                         {parsedData.skills && parsedData.skills.length > 0 ? (
                           parsedData.skills.map((s, idx) => (
-                            <span key={idx} className="text-xs bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/10 px-3 py-1 rounded-full font-medium">
+                            <span key={idx} className="text-xs bg-blue-500/10 text-blue-600 dark:text-blue-450 border border-blue-500/10 px-3 py-1 rounded-full font-medium">
                               {s}
                             </span>
                           ))
@@ -225,7 +225,7 @@ const ResumeAnalysisPage = () => {
                       <ul className="list-disc pl-4 text-xs space-y-2">
                         {parsedData.projects && parsedData.projects.length > 0 ? (
                           parsedData.projects.map((proj, idx) => (
-                            <li key={idx} className="leading-relaxed text-slate-655 dark:text-slate-350">{proj}</li>
+                            <li key={idx} className="leading-relaxed text-slate-655 dark:text-slate-355">{proj}</li>
                           ))
                         ) : (
                           <span className="text-xs text-slate-400 italic">No projects found.</span>
@@ -240,7 +240,7 @@ const ResumeAnalysisPage = () => {
                       <ul className="list-disc pl-4 text-xs space-y-2">
                         {parsedData.certifications && parsedData.certifications.length > 0 ? (
                           parsedData.certifications.map((cert, idx) => (
-                            <li key={idx} className="leading-relaxed text-slate-655 dark:text-slate-350">{cert}</li>
+                            <li key={idx} className="leading-relaxed text-slate-655 dark:text-slate-355">{cert}</li>
                           ))
                         ) : (
                           <span className="text-xs text-slate-400 italic">No certifications extracted.</span>
@@ -259,9 +259,9 @@ const ResumeAnalysisPage = () => {
                 </span>
                 <a
                   href="/recommendations"
-                  className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-4 py-2 rounded-xl transition-all shadow-md flex items-center gap-1 text-center shrink-0"
+                  className="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1 text-center shrink-0"
                 >
-                  Go to Matches <ArrowRight className="h-3.5 w-3.5" />
+                  Go to Recommendations <ArrowRight className="h-3.5 w-3.5" />
                 </a>
               </div>
 

@@ -83,15 +83,11 @@ const RegisterPage = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center p-6 transition-colors duration-300 relative overflow-hidden">
-      {/* Glow Rings */}
-      <div className="glow-bg absolute top-[-20%] left-[-15%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full"></div>
-      <div className="glow-bg absolute bottom-[-20%] right-[-15%] w-[600px] h-[600px] bg-purple-600/10 rounded-full"></div>
-
-      <div className="w-full max-w-lg bg-white/70 dark:bg-slate-900/70 backdrop-blur-md p-8 rounded-3xl border border-slate-200/50 dark:border-slate-800/50 shadow-2xl z-10">
+      <div className="w-full max-w-lg bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md z-10">
         
         {/* Brand */}
         <div className="flex flex-col items-center mb-6">
-          <Link to="/" className="p-2.5 bg-indigo-600 rounded-2xl text-white mb-2 shadow-lg shadow-indigo-600/30">
+          <Link to="/" className="p-2.5 bg-blue-600 rounded-2xl text-white mb-2 shadow-sm">
             <GraduationCap className="h-6 w-6" />
           </Link>
           <h2 className="text-xl font-bold text-slate-850 dark:text-white">
@@ -99,9 +95,9 @@ const RegisterPage = () => {
           </h2>
           {/* Progress Indicators */}
           <div className="flex items-center gap-2 mt-4 w-full max-w-xs justify-between">
-            <span className={`h-2.5 flex-1 rounded-full ${step >= 1 ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-800'}`}></span>
-            <span className={`h-2.5 flex-1 rounded-full ${step >= 2 ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-800'}`}></span>
-            <span className={`h-2.5 flex-1 rounded-full ${step >= 3 ? 'bg-indigo-600' : 'bg-slate-200 dark:bg-slate-800'}`}></span>
+            <span className={`h-2.5 flex-1 rounded-full ${step >= 1 ? 'bg-blue-600' : 'bg-slate-200 dark:bg-slate-800'}`}></span>
+            <span className={`h-2.5 flex-1 rounded-full ${step >= 2 ? 'bg-blue-600' : 'bg-slate-200 dark:bg-slate-800'}`}></span>
+            <span className={`h-2.5 flex-1 rounded-full ${step >= 3 ? 'bg-blue-600' : 'bg-slate-200 dark:bg-slate-800'}`}></span>
           </div>
         </div>
 
@@ -125,7 +121,7 @@ const RegisterPage = () => {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Jane Doe"
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-sm transition-all"
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none text-sm transition-all"
                     required
                   />
                 </div>
@@ -141,7 +137,7 @@ const RegisterPage = () => {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="student@platform.com"
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-sm transition-all"
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none text-sm transition-all"
                     required
                   />
                 </div>
@@ -157,7 +153,7 @@ const RegisterPage = () => {
                     value={formData.password}
                     onChange={handleChange}
                     placeholder="••••••••"
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-sm transition-all"
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none text-sm transition-all"
                     required
                   />
                 </div>
@@ -166,7 +162,7 @@ const RegisterPage = () => {
               <button
                 type="button"
                 onClick={nextStep}
-                className="w-full mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl shadow-xl shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 text-sm"
+                className="w-full mt-6 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm"
               >
                 Continue <ArrowRight className="h-4 w-4" />
               </button>
@@ -184,7 +180,7 @@ const RegisterPage = () => {
                     name="branch"
                     value={formData.branch}
                     onChange={handleChange}
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-sm transition-all appearance-none"
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none text-sm transition-all appearance-none"
                   >
                     <option>Computer Science</option>
                     <option>Information Technology</option>
@@ -205,7 +201,7 @@ const RegisterPage = () => {
                       onClick={() => setFormData(prev => ({ ...prev, year: yr }))}
                       className={`py-3 rounded-xl border text-sm font-semibold transition-all ${
                         formData.year === yr
-                          ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/20 text-indigo-600'
+                          ? 'border-blue-600 bg-blue-50 dark:bg-blue-950/20 text-blue-600'
                           : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950'
                       }`}
                     >
@@ -226,7 +222,7 @@ const RegisterPage = () => {
                     value={formData.cgpa}
                     onChange={handleChange}
                     placeholder="8.75"
-                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-sm transition-all"
+                    className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none text-sm transition-all"
                     required
                   />
                 </div>
@@ -243,7 +239,7 @@ const RegisterPage = () => {
                 <button
                   type="button"
                   onClick={nextStep}
-                  className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl shadow-xl shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 text-sm"
+                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm"
                 >
                   Continue <ArrowRight className="h-4 w-4" />
                 </button>
@@ -263,7 +259,7 @@ const RegisterPage = () => {
                   value={formData.skills}
                   onChange={handleChange}
                   placeholder="Java, React, SQL, HTML, Python"
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-sm transition-all h-24 resize-none"
+                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none text-sm h-24 resize-none"
                 />
               </div>
 
@@ -276,7 +272,7 @@ const RegisterPage = () => {
                   value={formData.interests}
                   onChange={handleChange}
                   placeholder="Web Development, Software Engineering, Deep Learning"
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-sm transition-all h-24 resize-none"
+                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-855 bg-white dark:bg-slate-950 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none text-sm h-24 resize-none"
                 />
               </div>
 
@@ -292,7 +288,7 @@ const RegisterPage = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl shadow-xl shadow-indigo-600/20 transition-all flex items-center justify-center gap-2 text-sm"
+                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm"
                 >
                   {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Register Account'}
                 </button>
@@ -303,7 +299,7 @@ const RegisterPage = () => {
 
         <div className="mt-6 text-center text-sm text-slate-400 dark:text-slate-500 border-t border-slate-100 dark:border-slate-800/80 pt-6">
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+          <Link to="/login" className="font-semibold text-blue-600 dark:text-blue-450 hover:underline">
             Sign In
           </Link>
         </div>

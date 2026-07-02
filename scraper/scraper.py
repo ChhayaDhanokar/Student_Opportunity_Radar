@@ -48,7 +48,8 @@ def fetch_existing_opportunities(token):
 def post_opportunity(token, opportunity_data):
     """ Post a single opportunity to the backend """
     try:
-        url = f"{BACKEND_URL}/api/opportunities"
+        # Admin create endpoint expects POSTs under /api/admin/opportunities
+        url = f"{BACKEND_URL}/api/admin/opportunities"
         headers = {
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json"

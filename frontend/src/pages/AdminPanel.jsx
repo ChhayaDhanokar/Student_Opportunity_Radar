@@ -177,7 +177,7 @@ const AdminPanel = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all whitespace-nowrap ${
                 activeTab === tab.id
-                  ? 'bg-indigo-600 text-white shadow-md'
+                  ? 'bg-blue-600 text-white shadow-sm'
                   : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
@@ -189,7 +189,7 @@ const AdminPanel = () => {
 
       {/* Loading Wrapper */}
       {loading && activeTab === 'stats' ? (
-        <div className="flex h-[40vh] items-center justify-center text-indigo-600">
+        <div className="flex h-[40vh] items-center justify-center text-blue-600">
           <Loader2 className="h-10 w-10 animate-spin" />
         </div>
       ) : (
@@ -202,15 +202,15 @@ const AdminPanel = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/80 rounded-2xl shadow-sm">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Total Platform Students</span>
-                  <span className="text-3xl font-black text-indigo-650 dark:text-indigo-400">{stats.totalUsers}</span>
+                  <span className="text-3xl font-black text-blue-600 dark:text-blue-400">{stats.totalUsers}</span>
                 </div>
                 <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/80 rounded-2xl shadow-sm">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Total Opportunity Postings</span>
-                  <span className="text-3xl font-black text-indigo-650 dark:text-indigo-400">{stats.totalOpportunities}</span>
+                  <span className="text-3xl font-black text-blue-600 dark:text-blue-400">{stats.totalOpportunities}</span>
                 </div>
                 <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/80 rounded-2xl shadow-sm">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">Average Student CGPA</span>
-                  <span className="text-3xl font-black text-indigo-650 dark:text-indigo-400">{stats.averageCgpa} / 10.0</span>
+                  <span className="text-3xl font-black text-blue-600 dark:text-blue-400">{stats.averageCgpa} / 10.0</span>
                 </div>
               </div>
 
@@ -227,7 +227,7 @@ const AdminPanel = () => {
                           <span>{val} postings</span>
                         </div>
                         <div className="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                          <div className="h-full bg-indigo-650 rounded-full" style={{ width: `${(val / (stats.totalOpportunities || 1)) * 100}%` }}></div>
+                          <div className="h-full bg-blue-600 rounded-full" style={{ width: `${(val / (stats.totalOpportunities || 1)) * 100}%` }}></div>
                         </div>
                       </div>
                     ))}
@@ -284,7 +284,7 @@ const AdminPanel = () => {
                       value={newOpp.title}
                       onChange={handleFormChange}
                       placeholder="e.g. Frontend Developer"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-indigo-500"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-blue-500"
                       required
                     />
                   </div>
@@ -296,7 +296,7 @@ const AdminPanel = () => {
                       value={newOpp.company}
                       onChange={handleFormChange}
                       placeholder="e.g. Google"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-indigo-500"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-blue-500"
                       required
                     />
                   </div>
@@ -309,7 +309,7 @@ const AdminPanel = () => {
                       name="category"
                       value={newOpp.category}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-indigo-500"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-blue-500"
                     >
                       <option>Internship</option>
                       <option>Job</option>
@@ -326,7 +326,7 @@ const AdminPanel = () => {
                       name="deadline"
                       value={newOpp.deadline}
                       onChange={handleFormChange}
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-indigo-500"
+                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-blue-500"
                       required
                     />
                   </div>
@@ -340,7 +340,7 @@ const AdminPanel = () => {
                     value={newOpp.link}
                     onChange={handleFormChange}
                     placeholder="https://careers.google.com/jobs/..."
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-indigo-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-blue-500"
                     required
                   />
                 </div>
@@ -353,7 +353,7 @@ const AdminPanel = () => {
                     value={newOpp.requirements}
                     onChange={handleFormChange}
                     placeholder="React, Java, Spring Boot, Git"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-indigo-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-blue-500"
                     required
                   />
                 </div>
@@ -365,7 +365,7 @@ const AdminPanel = () => {
                     value={newOpp.description}
                     onChange={handleFormChange}
                     placeholder="Explain the role, eligibility, and description parameters here..."
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-indigo-500 h-28 resize-none"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 outline-none text-sm focus:border-blue-500 h-28 resize-none"
                     required
                   />
                 </div>
@@ -373,7 +373,7 @@ const AdminPanel = () => {
                 <button
                   type="submit"
                   disabled={formLoading}
-                  className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-xs"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2 text-xs"
                 >
                   {formLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Publish Opportunity'}
                 </button>
@@ -395,10 +395,10 @@ const AdminPanel = () => {
                     <th className="py-3 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-855">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {opportunities.map((opp) => (
                     <tr key={opp.id} className="hover:bg-slate-50 dark:hover:bg-slate-950/40">
-                      <td className="py-3 px-4 font-semibold text-slate-800 dark:text-slate-150">{opp.title}</td>
+                      <td className="py-3 px-4 font-semibold text-slate-800 dark:text-slate-100">{opp.title}</td>
                       <td className="py-3 px-4 text-slate-500">{opp.company}</td>
                       <td className="py-3 px-4">
                         <span className="bg-slate-100 dark:bg-slate-800 px-2.5 py-0.5 rounded font-semibold text-slate-500">
@@ -435,14 +435,14 @@ const AdminPanel = () => {
                     <th className="py-3 px-4">Role</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-855">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                   {users.map((u) => (
                     <tr key={u.id} className="hover:bg-slate-50 dark:hover:bg-slate-950/40">
-                      <td className="py-3 px-4 font-semibold text-slate-800 dark:text-slate-150">{u.name}</td>
+                      <td className="py-3 px-4 font-semibold text-slate-800 dark:text-slate-100">{u.name}</td>
                       <td className="py-3 px-4 text-slate-500">{u.email}</td>
                       <td className="py-3 px-4 text-slate-500">{u.branch || 'N/A'}</td>
-                      <td className="py-3 px-4 font-bold text-indigo-500">{u.cgpa ? u.cgpa.toFixed(2) : 'N/A'}</td>
-                      <td className="py-3 px-4 text-slate-450 uppercase font-bold text-[10px]">{u.role}</td>
+                      <td className="py-3 px-4 font-bold text-blue-600">{u.cgpa ? u.cgpa.toFixed(2) : 'N/A'}</td>
+                      <td className="py-3 px-4 text-slate-400 uppercase font-bold text-[10px]">{u.role}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -461,7 +461,7 @@ const AdminPanel = () => {
                 <button
                   onClick={handleTriggerScraper}
                   disabled={scraperLoading}
-                  className="flex items-center gap-1.5 px-4 py-2 bg-indigo-650 hover:bg-indigo-750 text-white font-bold rounded-xl text-xs disabled:opacity-50 transition-all shadow-md shadow-indigo-600/10"
+                  className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs disabled:opacity-50 transition-all shadow-sm"
                 >
                   {scraperLoading ? (
                     <>

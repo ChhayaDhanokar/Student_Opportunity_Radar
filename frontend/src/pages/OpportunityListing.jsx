@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { opportunityAPI, recommendationAPI } from '../services/api';
+import { ensureAbsoluteUrl, isValidUrl } from '../utils/url';
 import { 
   Search, 
   Bookmark, 
@@ -76,11 +77,23 @@ const OpportunityListing = () => {
     try {
       // Set to Applied in tracker
       await opportunityAPI.apply(opp.id, 'Applied');
-      // Redirect in new tab
-      window.open(opp.link, '_blank');
+      // Normalize URL and open in new tab
+      const link = ensureAbsoluteUrl(opp.link);
+      if (isValidUrl(link)) {
+        window.open(link, '_blank');
+      } else {
+        console.warn('Invalid opportunity link:', opp.link);
+        // still attempt to open raw link as fallback
+        window.open(opp.link, '_blank');
+      }
     } catch (err) {
       console.error('Apply state save failed:', err);
-      window.open(opp.link, '_blank');
+      const link = ensureAbsoluteUrl(opp.link);
+      if (isValidUrl(link)) {
+        window.open(link, '_blank');
+      } else {
+        window.open(opp.link, '_blank');
+      }
     }
   };
 
@@ -104,7 +117,7 @@ const OpportunityListing = () => {
       <div>
         <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">Discover Opportunities</h2>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Search and apply to verified career avenues. View AI matching statistics and detailed missing skills gap suggestions.
+          Search and apply to verified career avenues. View compatibility metrics and detailed skills gap suggestions.
         </p>
       </div>
 
@@ -120,12 +133,12 @@ const OpportunityListing = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search keyword (e.g. Google, Python, Remote)..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-indigo-500 outline-none text-sm"
+              className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-blue-500 outline-none text-sm"
             />
           </div>
           <button
             type="submit"
-            className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition-all"
+            className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-sm transition-all"
           >
             Find
           </button>
@@ -160,7 +173,7 @@ const OpportunityListing = () => {
 
       {/* Grid List */}
       {loading ? (
-        <div className="flex h-[40vh] items-center justify-center text-indigo-600">
+        <div className="flex h-[40vh] items-center justify-center text-blue-600">
           <Loader2 className="h-10 w-10 animate-spin" />
         </div>
       ) : opportunities.length === 0 ? (
@@ -171,31 +184,31 @@ const OpportunityListing = () => {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {opportunities.map((opp) => {
-            const isSaved = opp.bookmarked; // assuming state mappings
+            const isSaved = Boolean(opp.bookmarked);
             return (
               <div
                 key={opp.id}
-                className="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-2xl p-5 flex flex-col justify-between hover:shadow-lg transition-all group relative overflow-hidden"
+                className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 flex flex-col justify-between hover:shadow-lg transition-all group relative overflow-hidden"
               >
                 <div>
                   <div className="flex justify-between items-start mb-3">
-                    <span className="text-xs font-semibold px-2.5 py-1 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-lg">
+                    <span className="text-xs font-semibold px-2.5 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-lg">
                       {opp.category}
                     </span>
                     <button
                       onClick={() => handleBookmarkToggle(opp.id, isSaved)}
                       disabled={bookmarkingId === opp.id}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                     >
                       {isSaved ? (
-                        <BookmarkCheck className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
+                        <BookmarkCheck className="h-5 w-5 text-blue-600 dark:text-blue-400" />
                       ) : (
                         <Bookmark className="h-5 w-5" />
                       )}
                     </button>
                   </div>
 
-                  <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-1 mb-1">
+                  <h3 className="font-bold text-base text-slate-800 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-450 transition-colors line-clamp-1 mb-1">
                     {opp.title}
                   </h3>
                   <div className="flex items-center gap-1.5 text-xs text-slate-450 dark:text-slate-500 mb-3">
@@ -221,7 +234,7 @@ const OpportunityListing = () => {
                   </span>
                   <button
                     onClick={() => handleViewDetails(opp)}
-                    className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                    className="text-xs font-bold text-blue-600 dark:text-blue-450 hover:underline"
                   >
                     View & Match
                   </button>
@@ -248,7 +261,7 @@ const OpportunityListing = () => {
             <div className="space-y-6">
               {/* Categorization details */}
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full">
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-450 bg-blue-500/10 px-3 py-1 rounded-full">
                   {selectedOpp.category}
                 </span>
                 <h3 className="font-extrabold text-xl md:text-2xl mt-3 text-slate-800 dark:text-slate-100">
@@ -272,7 +285,7 @@ const OpportunityListing = () => {
                 <h4 className="font-bold text-sm uppercase text-slate-400 tracking-wider">Skills Required</h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedOpp.requirements.split(',').map((req, idx) => (
-                    <span key={idx} className="text-xs bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded-full font-medium">
+                    <span key={idx} className="text-xs bg-slate-105 dark:bg-slate-800 px-3 py-1 rounded-full font-medium">
                       {req.trim()}
                     </span>
                   ))}
@@ -280,20 +293,20 @@ const OpportunityListing = () => {
               </div>
 
               {/* AI Skill Gap Analysis Section */}
-              <div className="p-5 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 border border-indigo-500/10 rounded-2xl space-y-4">
-                <h4 className="font-bold text-sm flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
-                  <Sparkles className="h-5 w-5" /> AI Matching Engine
+              <div className="p-5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-4">
+                <h4 className="font-bold text-sm flex items-center gap-2 text-blue-600 dark:text-blue-450">
+                  <Sparkles className="h-5 w-5" /> Compatibility Analysis
                 </h4>
 
                 {gapLoading ? (
                   <div className="flex justify-center py-4">
-                    <Loader2 className="h-6 w-6 animate-spin text-indigo-600" />
+                    <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
                   </div>
                 ) : gapAnalysis ? (
                   <div className="space-y-3">
                     <div className="flex justify-between items-center text-sm">
                       <span className="font-medium">Profile Compatibility:</span>
-                      <span className="font-bold text-indigo-600 text-base">{gapAnalysis.match_score}% Match</span>
+                      <span className="font-bold text-blue-600 text-base">{gapAnalysis.match_score}% Match</span>
                     </div>
 
                     {/* Missing skills check */}
@@ -302,7 +315,7 @@ const OpportunityListing = () => {
                         <span className="text-xs font-bold text-rose-500">Missing Skills ({gapAnalysis.missing_skills.length}):</span>
                         <div className="flex flex-wrap gap-1.5">
                           {gapAnalysis.missing_skills.map((s) => (
-                            <span key={s} className="text-[10px] bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-400 px-2 py-0.5 rounded-lg border border-rose-100 dark:border-rose-900/30">
+                            <span key={s} className="text-[10px] bg-rose-50 dark:bg-rose-950/20 text-rose-600 dark:text-rose-445 px-2.5 py-1 rounded-lg border border-rose-100/50">
                               {s}
                             </span>
                           ))}
@@ -315,7 +328,7 @@ const OpportunityListing = () => {
                     {/* Learning pathway if missing */}
                     {gapAnalysis.learning_path && gapAnalysis.learning_path.length > 0 && (
                       <div className="mt-4 pt-3 border-t border-slate-200/50 dark:border-slate-800/50 space-y-2">
-                        <span className="text-xs font-bold text-indigo-500 flex items-center gap-1">
+                        <span className="text-xs font-bold text-blue-600 flex items-center gap-1">
                           <BookOpen className="h-4 w-4" /> Suggested Learning Pathways:
                         </span>
                         <div className="space-y-3 max-h-48 overflow-y-auto pr-2">
@@ -329,7 +342,7 @@ const OpportunityListing = () => {
                                   href={res.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[10px] text-indigo-600 hover:underline block font-semibold mt-1"
+                                  className="text-[10px] text-blue-600 hover:underline block font-semibold mt-1"
                                 >
                                   → Link: {res.name}
                                 </a>
@@ -350,13 +363,13 @@ const OpportunityListing = () => {
             <div className="flex gap-4 mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
               <button
                 onClick={() => handleApplyClick(selectedOpp)}
-                className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 text-sm"
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 text-sm"
               >
                 Apply Direct <ExternalLink className="h-4 w-4" />
               </button>
               <button
                 onClick={() => setSelectedOpp(null)}
-                className="px-5 py-3 border border-slate-200 dark:border-slate-850 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-350 font-bold rounded-xl text-sm"
+                className="px-5 py-3 border border-slate-200 dark:border-slate-850 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-355 font-bold rounded-xl text-sm"
               >
                 Close Panel
               </button>

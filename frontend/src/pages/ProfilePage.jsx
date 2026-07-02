@@ -86,7 +86,7 @@ const ProfilePage = () => {
       <div>
         <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">User Profile Settings</h2>
         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          Manage your personal and academic settings. Your skills and branch are directly checked by the AI matching filters.
+          Manage your personal and academic settings. Your skills and branch are directly checked by the matching filters.
         </p>
       </div>
 
@@ -95,7 +95,7 @@ const ProfilePage = () => {
         {/* Editing details Form */}
         <div className="lg:col-span-2 bg-white dark:bg-slate-900 p-6 md:p-8 rounded-3xl border border-slate-200/50 dark:border-slate-800/80 shadow-sm space-y-6">
           <h3 className="font-bold text-lg flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-            <User className="h-5 w-5 text-indigo-500" /> Academic & Personal Profile
+            <User className="h-5 w-5 text-blue-600" /> Academic & Personal Profile
           </h3>
 
           {success && (
@@ -105,7 +105,7 @@ const ProfilePage = () => {
           )}
 
           {error && (
-            <div className="p-3 bg-rose-50 dark:bg-rose-950/20 border border-rose-250 text-rose-600 dark:text-rose-455 rounded-xl text-sm font-semibold">
+            <div className="p-3 bg-rose-50 dark:bg-rose-950/20 border border-rose-255 text-rose-600 dark:text-rose-455 rounded-xl text-sm font-semibold">
               {error}
             </div>
           )}
@@ -119,7 +119,7 @@ const ProfilePage = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-indigo-500 outline-none text-sm"
+                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-blue-500 outline-none text-sm animate-none"
                   required
                 />
               </div>
@@ -130,7 +130,7 @@ const ProfilePage = () => {
                   type="email"
                   value={user?.email || ''}
                   disabled
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 text-slate-400 cursor-not-allowed outline-none text-sm"
+                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 text-slate-450 cursor-not-allowed outline-none text-sm"
                 />
               </div>
             </div>
@@ -142,7 +142,7 @@ const ProfilePage = () => {
                   name="branch"
                   value={formData.branch}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-indigo-500 outline-none text-sm appearance-none"
+                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-blue-500 outline-none text-sm appearance-none"
                 >
                   <option>Computer Science</option>
                   <option>Information Technology</option>
@@ -158,7 +158,7 @@ const ProfilePage = () => {
                   name="year"
                   value={formData.year}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-indigo-500 outline-none text-sm"
+                  className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-blue-500 outline-none text-sm"
                 >
                   <option value={1}>1st Year</option>
                   <option value={2}>2nd Year</option>
@@ -176,7 +176,7 @@ const ProfilePage = () => {
                 name="cgpa"
                 value={formData.cgpa}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-indigo-500 outline-none text-sm"
+                className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-blue-500 outline-none text-sm"
                 required
               />
             </div>
@@ -187,7 +187,7 @@ const ProfilePage = () => {
                 name="skills"
                 value={formData.skills}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-indigo-500 outline-none text-sm h-24 resize-none"
+                className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-blue-500 outline-none text-sm h-24 resize-none"
               />
             </div>
 
@@ -197,14 +197,14 @@ const ProfilePage = () => {
                 name="interests"
                 value={formData.interests}
                 onChange={handleChange}
-                className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-indigo-500 outline-none text-sm h-24 resize-none"
+                className="w-full px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-blue-500 outline-none text-sm h-24 resize-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl shadow-xl shadow-indigo-600/25 transition-all flex items-center justify-center gap-2 text-sm"
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm"
             >
               {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Save Profile Changes'}
             </button>
@@ -214,7 +214,7 @@ const ProfilePage = () => {
         {/* Parsed Resume Snapshot */}
         <div className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200/50 dark:border-slate-800/80 shadow-sm h-fit space-y-6">
           <h3 className="font-bold text-lg flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-            <FileText className="h-5 w-5 text-indigo-500" /> Resume Sync Data
+            <FileText className="h-5 w-5 text-blue-600" /> Resume Sync Data
           </h3>
 
           {!parsedResume ? (

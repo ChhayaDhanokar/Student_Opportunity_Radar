@@ -14,13 +14,15 @@ public interface OpportunityRepository extends JpaRepository<Opportunity, Long> 
     @Query("SELECT o FROM Opportunity o WHERE " +
            "LOWER(o.title) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
            "LOWER(o.company) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
-           "LOWER(o.description) LIKE LOWER(CONCAT('%', :query, '%'))")
+           "LOWER(o.description) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+           "LOWER(o.requirements) LIKE LOWER(CONCAT('%', :query, '%'))")
     List<Opportunity> searchOpportunities(@Param("query") String query);
 
-    @Query("SELECT o FROM Opportunity o WHERE o.category = :category AND (" +
+    @Query("SELECT o FROM Opportunity o WHERE o.category = :category AND ("+
            "LOWER(o.title) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
            "LOWER(o.company) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
-           "LOWER(o.description) LIKE LOWER(CONCAT('%', :query, '%')))")
+           "LOWER(o.description) LIKE LOWER(CONCAT('%', :query, '%')) OR " +
+           "LOWER(o.requirements) LIKE LOWER(CONCAT('%', :query, '%')))")
     List<Opportunity> searchAndFilterOpportunities(@Param("query") String query, @Param("category") String category);
 
     boolean existsByLink(String link);

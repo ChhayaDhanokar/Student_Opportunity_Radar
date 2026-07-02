@@ -19,11 +19,11 @@ const Navbar = () => {
       <div className="flex h-16 items-center justify-between px-6 max-w-7xl mx-auto">
         {/* Logo and Brand */}
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="p-2 bg-indigo-600 rounded-xl text-white shadow-md shadow-indigo-600/30 dark:shadow-indigo-600/10 group-hover:scale-105 transition-transform duration-200">
+          <div className="p-2 bg-blue-600 rounded-xl text-white shadow-sm group-hover:scale-105 transition-transform duration-200">
             <GraduationCap className="h-6 w-6" />
           </div>
-          <span className="font-bold text-xl bg-gradient-to-r from-indigo-600 to-indigo-400 bg-clip-text text-transparent dark:from-indigo-400 dark:to-indigo-200">
-            OptiIntel
+          <span className="font-bold text-xl text-slate-900 dark:text-white">
+            Opportunity Radar
           </span>
         </Link>
 
@@ -57,7 +57,7 @@ const Navbar = () => {
               </div>
               
               <Link to="/profile" className="p-1.5 bg-slate-100 dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 hover:scale-105 transition-transform">
-                <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-indigo-500 to-indigo-300 flex items-center justify-center text-white font-bold text-sm uppercase">
+                <div className="h-8 w-8 rounded-full bg-gradient-to-tr from-blue-600 to-blue-400 flex items-center justify-center text-white font-bold text-sm uppercase">
                   {user.name?.substring(0, 2)}
                 </div>
               </Link>
@@ -74,13 +74,13 @@ const Navbar = () => {
             <div className="flex items-center gap-3">
               <Link
                 to="/login"
-                className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 px-3 py-2 transition-colors"
+                className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 py-2 transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 to="/register"
-                className="text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl shadow-lg shadow-indigo-600/25 transition-all duration-200 hover:shadow-indigo-700/30"
+                className="text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl shadow-sm transition-all duration-200"
               >
                 Sign Up
               </Link>

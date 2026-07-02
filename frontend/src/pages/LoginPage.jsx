@@ -59,22 +59,18 @@ const LoginPage = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col items-center justify-center p-6 transition-colors duration-300 relative overflow-hidden">
-      {/* Glow Effects */}
-      <div className="glow-bg absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-indigo-600/10"></div>
-      <div className="glow-bg absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] rounded-full bg-purple-600/10"></div>
-
-      <div className="w-full max-w-md bg-white/70 dark:bg-slate-900/70 backdrop-blur-md p-8 rounded-3xl border border-slate-200/50 dark:border-slate-800/50 shadow-2xl z-10">
+      <div className="w-full max-w-md bg-white dark:bg-slate-900 p-8 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md z-10">
         
         {/* Brand/Logo */}
         <div className="flex flex-col items-center mb-8">
-          <Link to="/" className="p-3 bg-indigo-600 rounded-2xl text-white mb-3 shadow-lg shadow-indigo-600/30">
+          <Link to="/" className="p-3 bg-blue-600 rounded-2xl text-white mb-3 shadow-sm">
             <GraduationCap className="h-8 w-8" />
           </Link>
           <h2 className="text-2xl font-bold text-slate-800 dark:text-white">
-            Welcome to OptiIntel
+            Welcome to Opportunity Radar
           </h2>
           <p className="text-sm text-slate-400 dark:text-slate-500 mt-1">
-            Access your career intelligence platform
+            Access your student career workspace
           </p>
         </div>
 
@@ -85,7 +81,7 @@ const LoginPage = () => {
         )}
 
         {forgotSuccess && (
-          <div className="mb-4 p-3 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 text-emerald-600 dark:text-emerald-400 rounded-xl text-sm font-medium">
+          <div className="mb-4 p-3 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900 text-emerald-600 dark:text-emerald-450 rounded-xl text-sm font-medium">
             {forgotSuccess}
           </div>
         )}
@@ -104,7 +100,7 @@ const LoginPage = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="student@platform.com"
-                  className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-sm transition-all"
+                  className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none text-sm transition-all"
                   required
                 />
               </div>
@@ -118,7 +114,7 @@ const LoginPage = () => {
                 <button
                   type="button"
                   onClick={() => { setForgotMode(true); setError(''); }}
-                  className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+                  className="text-xs font-semibold text-blue-600 dark:text-blue-450 hover:underline"
                 >
                   Forgot Password?
                 </button>
@@ -130,7 +126,7 @@ const LoginPage = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-sm transition-all"
+                  className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none text-sm transition-all"
                   required
                 />
               </div>
@@ -139,7 +135,7 @@ const LoginPage = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl shadow-xl shadow-indigo-600/25 transition-all flex items-center justify-center gap-2"
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2"
             >
               {loading ? (
                 <Loader2 className="h-5 w-5 animate-spin" />
@@ -164,7 +160,7 @@ const LoginPage = () => {
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
                   placeholder="student@platform.com"
-                  className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none text-sm transition-all"
+                  className="w-full pl-11 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none text-sm transition-all"
                   required
                 />
               </div>
@@ -174,7 +170,7 @@ const LoginPage = () => {
               <button
                 type="submit"
                 disabled={forgotLoading}
-                className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm"
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-2xl shadow-sm transition-all flex items-center justify-center gap-2 text-sm"
               >
                 {forgotLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Send Reset Code'}
               </button>
@@ -191,7 +187,7 @@ const LoginPage = () => {
 
         <div className="mt-8 text-center text-sm text-slate-400 dark:text-slate-500 border-t border-slate-100 dark:border-slate-800/80 pt-6">
           New to the platform?{' '}
-          <Link to="/register" className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline">
+          <Link to="/register" className="font-semibold text-blue-600 dark:text-blue-450 hover:underline">
             Create an Account
           </Link>
         </div>

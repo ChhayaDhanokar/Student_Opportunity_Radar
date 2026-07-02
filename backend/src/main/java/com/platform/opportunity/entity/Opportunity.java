@@ -1,8 +1,10 @@
 package com.platform.opportunity.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 @Entity
 @Table(name = "opportunities")
 public class Opportunity {
@@ -10,6 +12,9 @@ public class Opportunity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Transient
+    private boolean bookmarked;
 
     @Column(nullable = false)
     private String title;
@@ -59,4 +64,7 @@ public class Opportunity {
 
     public String getLink() { return link; }
     public void setLink(String link) { this.link = link; }
+
+    public boolean isBookmarked() { return bookmarked; }
+    public void setBookmarked(boolean bookmarked) { this.bookmarked = bookmarked; }
 }

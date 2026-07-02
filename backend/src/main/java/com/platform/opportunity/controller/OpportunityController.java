@@ -37,23 +37,39 @@ public class OpportunityController {
 
     @GetMapping
     public ResponseEntity<List<Opportunity>> getAllOpportunities(
+            Principal principal,
             @RequestParam(value = "search", required = false) String search,
             @RequestParam(value = "category", required = false) String category,
             @RequestParam(value = "sortBy", required = false) String sortBy) {
         List<Opportunity> list = opportunityService.getAllOpportunities(search, category, sortBy);
+        annotateBookmarks(list, principal);
         return ResponseEntity.ok(list);
+    }
+
+    private void annotateBookmarks(List<Opportunity> opportunities, Principal principal) {
+        if (principal == null || opportunities == null || opportunities.isEmpty()) {
+            return;
+        }
+        User user = userService.getUserByEmail(principal.getName());
+        java.util.Set<Long> bookmarkedIds = bookmarkService.getBookmarkedOpportunityIds(user);
+        opportunities.forEach(opp -> opp.setBookmarked(bookmarkedIds.contains(opp.getId())));
     }
 
     @GetMapping("/saved")
     public ResponseEntity<List<Opportunity>> getSavedOpportunities(Principal principal) {
         User user = userService.getUserByEmail(principal.getName());
         List<Opportunity> list = bookmarkService.getSavedOpportunities(user);
+        list.forEach(opp -> opp.setBookmarked(true));
         return ResponseEntity.ok(list);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Opportunity> getOpportunityById(@PathVariable Long id) {
+    public ResponseEntity<Opportunity> getOpportunityById(Principal principal, @PathVariable Long id) {
         Opportunity opportunity = opportunityService.getOpportunityById(id);
+        if (principal != null) {
+            User user = userService.getUserByEmail(principal.getName());
+            opportunity.setBookmarked(bookmarkService.isBookmarked(user, id));
+        }
         return ResponseEntity.ok(opportunity);
     }
 

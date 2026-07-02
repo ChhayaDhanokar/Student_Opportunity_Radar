@@ -23,10 +23,9 @@ public class BookmarkService {
         this.opportunityRepository = opportunityRepository;
     }
 
+    @Transactional(readOnly = true)
     public List<Opportunity> getSavedOpportunities(User user) {
-        return bookmarkRepository.findByUser(user).stream()
-                .map(Bookmark::getOpportunity)
-                .collect(Collectors.toList());
+        return bookmarkRepository.findSavedOpportunitiesByUser(user);
     }
 
     @Transactional
@@ -57,5 +56,11 @@ public class BookmarkService {
         return opportunityRepository.findById(opportunityId)
                 .map(opp -> bookmarkRepository.existsByUserAndOpportunity(user, opp))
                 .orElse(false);
+    }
+
+    public java.util.Set<Long> getBookmarkedOpportunityIds(User user) {
+        return bookmarkRepository.findByUser(user).stream()
+                .map(bookmark -> bookmark.getOpportunity().getId())
+                .collect(java.util.stream.Collectors.toSet());
     }
 }

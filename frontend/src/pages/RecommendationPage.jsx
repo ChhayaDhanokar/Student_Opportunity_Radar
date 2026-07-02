@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { recommendationAPI, opportunityAPI } from '../services/api';
+import { ensureAbsoluteUrl, isValidUrl } from '../utils/url';
 import { 
   Sparkles, 
   RefreshCw, 
@@ -69,10 +70,21 @@ const RecommendationPage = () => {
   const handleApplyClick = async (opp) => {
     try {
       await opportunityAPI.apply(opp.id, 'Applied');
-      window.open(opp.link, '_blank');
+      const link = ensureAbsoluteUrl(opp.link);
+      if (isValidUrl(link)) {
+        window.open(link, '_blank');
+      } else {
+        console.warn('Invalid opportunity link:', opp.link);
+        window.open(opp.link, '_blank');
+      }
     } catch (err) {
       console.error('Apply tracking sync failed:', err);
-      window.open(opp.link, '_blank');
+      const link = ensureAbsoluteUrl(opp.link);
+      if (isValidUrl(link)) {
+        window.open(link, '_blank');
+      } else {
+        window.open(opp.link, '_blank');
+      }
     }
   };
 
@@ -83,20 +95,20 @@ const RecommendationPage = () => {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
         <div>
           <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight flex items-center gap-2">
-            <Sparkles className="h-7 w-7 text-indigo-500" /> Personalized AI Matches
+            <Sparkles className="h-7 w-7 text-blue-600" /> Smart Recommendations
           </h2>
           <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Tailored suggestions ranked by skills, branch, interests, and past application histories.
+            Curated opportunities matched against your branch, skills, and interests.
           </p>
         </div>
         <button
           onClick={handleRecalculate}
           disabled={recalculating || loading}
-          className="flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 dark:disabled:bg-slate-850 text-white disabled:text-slate-400 font-bold rounded-xl text-sm transition-all shadow-lg shadow-indigo-600/15"
+          className="flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-200 dark:disabled:bg-slate-850 text-white disabled:text-slate-400 font-bold rounded-xl text-sm transition-all shadow-sm"
         >
           {recalculating ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" /> Recalculating...
+              <Loader2 className="h-4 w-4 animate-spin" /> Syncing...
             </>
           ) : (
             <>
@@ -107,12 +119,12 @@ const RecommendationPage = () => {
       </div>
 
       {loading ? (
-        <div className="flex h-[40vh] items-center justify-center text-indigo-600">
+        <div className="flex h-[40vh] items-center justify-center text-blue-600">
           <Loader2 className="h-10 w-10 animate-spin" />
         </div>
       ) : recs.length === 0 ? (
         <div className="text-center py-16 border border-dashed border-slate-200 dark:border-slate-800 rounded-3xl">
-          <Sparkles className="h-12 w-12 mx-auto text-slate-300 dark:text-slate-700 mb-3 animate-pulse" />
+          <Sparkles className="h-12 w-12 mx-auto text-slate-350 dark:text-slate-700 mb-3 animate-pulse" />
           <h3 className="font-bold text-lg">No matches found yet</h3>
           <p className="text-sm text-slate-450 dark:text-slate-500 max-w-md mx-auto mt-1 leading-normal">
             Fill in your skills/branch details on your Profile Page and click 'Sync Match Scores' to build recommendations!
@@ -125,15 +137,15 @@ const RecommendationPage = () => {
             return (
               <div
                 key={rec.id}
-                className="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 p-6 rounded-3xl shadow-sm hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col md:flex-row md:items-center justify-between gap-6"
+                className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-6 rounded-3xl shadow-sm hover:shadow-md hover:border-slate-350 dark:hover:border-slate-700 transition-all flex flex-col md:flex-row md:items-center justify-between gap-6"
               >
                 {/* Details */}
                 <div className="space-y-3 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-850 px-2 py-1 rounded">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-slate-105 dark:bg-slate-850 px-2 py-1 rounded">
                       {opp.category}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 rounded">
+                    <span className="text-[10px] font-bold px-2 py-0.5 bg-blue-500/10 text-blue-650 dark:text-blue-400 rounded">
                       Score: {rec.matchScore}% Match
                     </span>
                   </div>
@@ -146,7 +158,7 @@ const RecommendationPage = () => {
                   </div>
 
                   <p className="text-xs text-slate-500 dark:text-slate-400 italic">
-                    AI Reason: "{rec.reason}"
+                    Reason: "{rec.reason}"
                   </p>
 
                   {/* Missing Skills Badge */}
@@ -172,7 +184,7 @@ const RecommendationPage = () => {
 
                   <button
                     onClick={() => handleViewGapDetails(opp)}
-                    className="p-3 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-650 dark:text-indigo-400 rounded-xl hover:bg-indigo-100 transition-colors flex items-center gap-1 font-bold text-xs"
+                    className="p-3 bg-blue-50 dark:bg-blue-950/40 text-blue-650 dark:text-blue-400 rounded-xl hover:bg-blue-100 transition-colors flex items-center gap-1 font-bold text-xs"
                   >
                     View Path <ChevronRight className="h-4.5 w-4.5" />
                   </button>
@@ -197,7 +209,7 @@ const RecommendationPage = () => {
 
             <div className="space-y-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-3 py-1 rounded-full">
+                <span className="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-450 bg-blue-500/10 px-3 py-1 rounded-full">
                   {selectedOpp.category}
                 </span>
                 <h3 className="font-extrabold text-xl mt-3">{selectedOpp.title}</h3>
@@ -211,20 +223,20 @@ const RecommendationPage = () => {
                 </p>
               </div>
 
-              <div className="p-5 bg-gradient-to-br from-indigo-500/5 to-purple-500/5 border border-indigo-500/10 rounded-2xl space-y-4">
-                <h4 className="font-bold text-sm flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400">
-                  <Sparkles className="h-5 w-5" /> Detailed Skill Gap Analysis
+              <div className="p-5 bg-slate-55 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl space-y-4">
+                <h4 className="font-bold text-sm flex items-center gap-1.5 text-blue-600 dark:text-blue-450">
+                  <Sparkles className="h-5 w-5" /> Compatibility Breakdown
                 </h4>
 
                 {gapLoading ? (
                   <div className="flex justify-center py-4">
-                    <Loader2 className="h-6 w-6 animate-spin text-indigo-650" />
+                    <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
                   </div>
                 ) : gapAnalysis ? (
                   <div className="space-y-4">
                     <div className="flex justify-between items-center text-xs font-bold">
                       <span>Calculated Match Score:</span>
-                      <span className="text-indigo-600">{gapAnalysis.match_score}% Match</span>
+                      <span className="text-blue-600">{gapAnalysis.match_score}% Match</span>
                     </div>
 
                     {gapAnalysis.missing_skills && gapAnalysis.missing_skills.length > 0 ? (
@@ -244,7 +256,7 @@ const RecommendationPage = () => {
 
                     {gapAnalysis.learning_path && gapAnalysis.learning_path.length > 0 && (
                       <div className="mt-4 pt-3 border-t border-slate-200/50 dark:border-slate-800/50 space-y-2">
-                        <span className="text-xs font-bold text-indigo-550 flex items-center gap-1.5">
+                        <span className="text-xs font-bold text-blue-600 flex items-center gap-1.5">
                           <BookOpen className="h-4.5 w-4.5" /> Recommended Learning Path:
                         </span>
                         <div className="space-y-3 max-h-52 overflow-y-auto pr-1">
@@ -258,7 +270,7 @@ const RecommendationPage = () => {
                                   href={res.url}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-[10px] text-indigo-650 hover:underline block font-semibold"
+                                  className="text-[10px] text-blue-600 hover:underline block font-semibold"
                                 >
                                   → Study: {res.name}
                                 </a>
@@ -278,7 +290,7 @@ const RecommendationPage = () => {
             <div className="flex gap-4 mt-6 pt-6 border-t border-slate-250 dark:border-slate-800 bg-white dark:bg-slate-900">
               <button
                 onClick={() => handleApplyClick(selectedOpp)}
-                className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-1.5"
+                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-1.5"
               >
                 Apply Direct <ChevronRight className="h-4 w-4" />
               </button>

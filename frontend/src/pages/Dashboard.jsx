@@ -92,8 +92,8 @@ const Dashboard = () => {
 
   if (loading) {
     return (
-      <div className="flex h-[60vh] items-center justify-center text-indigo-600">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
+      <div className="flex h-[60vh] items-center justify-center text-blue-600">
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-blue-600"></div>
       </div>
     );
   }
@@ -102,21 +102,19 @@ const Dashboard = () => {
     <div className="space-y-8 animate-fade-in">
       
       {/* Welcome Banner */}
-      <div className="relative p-6 md:p-8 bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 rounded-3xl text-white shadow-xl overflow-hidden">
-        {/* Glow */}
-        <div className="absolute right-0 top-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl"></div>
+      <div className="relative p-6 md:p-8 bg-slate-900 border border-slate-800 rounded-3xl text-white shadow-sm overflow-hidden">
         <div className="z-10 relative">
           <h2 className="text-2xl md:text-3xl font-extrabold mb-2">Welcome Back, {user?.name}!</h2>
-          <p className="text-indigo-200 text-sm max-w-xl">
-            You are matching career profiles on Information Technology. Parse your resume under Resume Analysis to keep your recommended match scores accurate!
+          <p className="text-slate-300 text-sm max-w-xl">
+            You are matching career profiles. Parse your resume under Resume Analysis to keep your recommended match scores accurate!
           </p>
         </div>
       </div>
 
       {/* Grid Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 shadow-md flex items-center gap-4">
-          <div className="p-3.5 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-xl">
+        <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex items-center gap-4">
+          <div className="p-3.5 bg-blue-500/10 text-blue-600 dark:text-blue-450 rounded-xl">
             <Bookmark className="h-6 w-6" />
           </div>
           <div>
@@ -125,8 +123,8 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 shadow-md flex items-center gap-4">
-          <div className="p-3.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-xl">
+        <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex items-center gap-4">
+          <div className="p-3.5 bg-blue-500/10 text-blue-600 dark:text-blue-450 rounded-xl">
             <Kanban className="h-6 w-6" />
           </div>
           <div>
@@ -135,13 +133,13 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 shadow-md flex items-center gap-4">
-          <div className="p-3.5 bg-purple-500/10 text-purple-600 dark:text-purple-400 rounded-xl">
+        <div className="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm flex items-center gap-4">
+          <div className="p-3.5 bg-blue-500/10 text-blue-600 dark:text-blue-455 rounded-xl">
             <Sparkles className="h-6 w-6" />
           </div>
           <div>
             <div className="text-2xl font-bold">{stats.recommendedCount}</div>
-            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Personalized AI Matches</div>
+            <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Smart Recommendations</div>
           </div>
         </div>
       </div>
@@ -150,12 +148,12 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         {/* Application Funnel & Tracker Stats */}
-        <div className="lg:col-span-2 p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-3xl shadow-sm space-y-6">
+        <div className="lg:col-span-2 p-6 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl shadow-sm space-y-6">
           <div className="flex justify-between items-center">
             <h3 className="font-bold text-lg flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-indigo-500" /> Application Pipeline Overview
+              <TrendingUp className="h-5 w-5 text-blue-600" /> Application Pipeline Overview
             </h3>
-            <Link to="/tracker" className="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 hover:underline">
+            <Link to="/tracker" className="text-xs font-bold text-blue-600 dark:text-blue-450 flex items-center gap-1 hover:underline">
               View Board <ArrowRight className="h-4.5 w-4.5" />
             </Link>
           </div>
@@ -175,7 +173,7 @@ const Dashboard = () => {
                     <div 
                       className={`h-full rounded-full transition-all duration-500 ${
                         stage.name === 'Selected' ? 'bg-emerald-500' :
-                        stage.name === 'Interview Scheduled' ? 'bg-indigo-500' :
+                        stage.name === 'Interview Scheduled' ? 'bg-blue-600' :
                         stage.name === 'Rejected' ? 'bg-rose-500' : 'bg-slate-400 dark:bg-slate-600'
                       }`}
                       style={{ width: `${stage.count > 0 ? Math.max(10, percent) : 0}%` }}
@@ -188,7 +186,7 @@ const Dashboard = () => {
         </div>
 
         {/* Upcoming Deadlines Alert Dashboard */}
-        <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-3xl shadow-sm space-y-6">
+        <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl shadow-sm space-y-6">
           <h3 className="font-bold text-lg flex items-center gap-2 text-rose-500">
             <Clock className="h-5 w-5" /> Deadline Warnings
           </h3>
@@ -205,7 +203,7 @@ const Dashboard = () => {
                   <span className="text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1">
                     <AlertCircle className="h-3.5 w-3.5" /> Closing Soon!
                   </span>
-                  <h4 className="font-bold text-sm text-slate-800 dark:text-slate-200 leading-tight">{opp.title}</h4>
+                  <h4 className="font-bold text-sm text-slate-880 dark:text-slate-200 leading-tight">{opp.title}</h4>
                   <p className="text-xs text-slate-400 dark:text-slate-500">{opp.company} • {opp.category}</p>
                   
                   <div className="flex justify-between items-center mt-3 pt-2 border-t border-rose-100/50 dark:border-rose-950/20">
@@ -214,7 +212,7 @@ const Dashboard = () => {
                     </span>
                     <Link 
                       to="/opportunities" 
-                      className="text-[10px] bg-rose-600 hover:bg-rose-700 text-white font-bold px-2.5 py-1 rounded-lg"
+                      className="text-[10px] bg-rose-650 hover:bg-rose-700 text-white font-bold px-2.5 py-1 rounded-lg"
                     >
                       Apply Now
                     </Link>
@@ -227,31 +225,31 @@ const Dashboard = () => {
       </div>
 
       {/* Recommended Preview */}
-      <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/60 rounded-3xl shadow-sm space-y-6">
+      <div className="p-6 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl shadow-sm space-y-6">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-lg flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-purple-500" /> Best Matched Opportunities
+            <Sparkles className="h-5 w-5 text-blue-600" /> Best Matched Opportunities
           </h3>
-          <Link to="/recommendations" className="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 hover:underline">
-            View All AI Matches <ArrowRight className="h-4.5 w-4.5" />
+          <Link to="/recommendations" className="text-xs font-bold text-blue-600 dark:text-blue-450 flex items-center gap-1 hover:underline">
+            View All Recommendations <ArrowRight className="h-4.5 w-4.5" />
           </Link>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {topRecommendations.length === 0 ? (
-            <div className="md:col-span-3 text-center py-8 text-slate-400 dark:text-slate-500">
-              <Sparkles className="h-10 w-10 mx-auto mb-2 text-purple-500/40 animate-pulse" />
-              <p className="text-sm">Recalculate or fill in your skills to view AI matched recommendations!</p>
+            <div className="md:col-span-3 text-center py-8 text-slate-400 dark:text-slate-505">
+              <Sparkles className="h-10 w-10 mx-auto mb-2 text-blue-500/40" />
+              <p className="text-sm">Recalculate or fill in your skills to view recommendations!</p>
             </div>
           ) : (
             topRecommendations.map((rec) => (
-              <div key={rec.id} className="p-5 border border-slate-200/60 dark:border-slate-800/60 rounded-2xl flex flex-col justify-between hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+              <div key={rec.id} className="p-5 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl flex flex-col justify-between hover:shadow-md transition-all">
                 <div>
                   <div className="flex justify-between items-start mb-3">
-                    <span className="text-xs font-semibold px-2.5 py-1 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 rounded-lg">
+                    <span className="text-xs font-semibold px-2.5 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 rounded-lg">
                       {rec.opportunity.category}
                     </span>
-                    <span className="text-xs font-bold text-purple-600 bg-purple-500/10 px-2 py-0.5 rounded-full">
+                    <span className="text-xs font-bold text-blue-600 bg-blue-500/10 px-2 py-0.5 rounded-full">
                       {rec.matchScore}% Match
                     </span>
                   </div>
@@ -268,7 +266,7 @@ const Dashboard = () => {
                   </span>
                   <Link
                     to="/opportunities"
-                    className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-0.5"
+                    className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-0.5"
                   >
                     Analyze Gap <ArrowRight className="h-3 w-3" />
                   </Link>
